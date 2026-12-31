@@ -1,0 +1,19 @@
+@using Microsoft.AspNetCore.Diagnostics
+@{
+    var old = SiteTheme.Current(Context.Request) == SiteTheme.Old;
+    // An error page is shown at the address that failed, so go back to that one.
+    var failed = Context.Features.Get<IStatusCodeReExecuteFeature>();
+    var from = failed is null
+        ? Context.Request.Path.ToUriComponent() + Context.Request.QueryString
+        : new PathString(failed.OriginalPath).ToUriComponent() + failed.OriginalQueryString;
+}
+<form class="theme-picker" action="/theme" method="post" autocomplete="off">
+    <input type="hidden" name="from" value="@from">
+    <label for="theme">Theme</label>
+    <select id="theme" name="theme">
+        <option value="@SiteTheme.Standard" selected="@(!old)">Standard</option>
+        <option value="@SiteTheme.Old" selected="@old">Old</option>
+    </select>
+    <noscript><button type="submit">Set</button></noscript>
+</form>
+<script src="~/js/theme.js" asp-append-version="true" defer></script>

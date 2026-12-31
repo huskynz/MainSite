@@ -1,0 +1,47 @@
+@{
+    ViewData["Title"] = "Home";
+    var latest = TimelineData.Latest;
+}
+@* V12 linked to /#about and /#contact, so both names still exist on this page. *@
+<h1 id="about">Hi there! I&rsquo;m Peter.</h1>
+<p>
+    I&rsquo;m a Solutions Architect with a big passion for tech. This is my personal site,
+    where I keep track of what I have been learning and running in my homelab.
+    There is a bit more <a href="/about">about me</a> if you want it.
+</p>
+
+<section class="panel">
+    <h2>Lately, in @latest.Year</h2>
+    <div class="panel-body">
+        <ul class="bullets">
+            @foreach (var item in latest.Events.Reverse().Take(5))
+            {
+                <li>@item</li>
+            }
+        </ul>
+        <p class="more"><a href="/timeline#@latest.Anchor">The rest of @latest.Year</a></p>
+    </div>
+</section>
+
+@section Right {
+    <section class="panel">
+        <h2>Peter</h2>
+        <div class="panel-body">
+            <img class="portrait" src="@SiteImage.Peter" alt="Portrait of Peter" width="156" height="187">
+        </div>
+    </section>
+
+    <section class="panel" id="contact">
+        <h2>Contact</h2>
+        <div class="panel-body">
+            <a class="banner" href="/contact"><img src="~/img/contact.svg" alt="Send me a message. I reply within 48 hours." width="156" height="124"></a>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>HuskyNZ URL Shortener</h2>
+        <div class="panel-body">
+            <a class="banner" href="https://hnz.li"><img src="~/img/hnz-li.svg" alt="hnz.li, my own URL shortener" width="156" height="190"></a>
+        </div>
+    </section>
+}

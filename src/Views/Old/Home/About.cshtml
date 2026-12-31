@@ -1,0 +1,51 @@
+@{
+    ViewData["Title"] = "About Me";
+}
+<h1>About Me</h1>
+<p>
+    Hi, I&rsquo;m Peter, and I have a big passion for tech. I have been learning for the last
+    five years. I have gained a lot of skills, but my primary expertise is with Microsoft,
+    Cloudflare and VMware products. I have been expanding my skill set with Proxmox and more Linux.
+</p>
+<p>
+    However, I also know how to work with AWS, GCP, Datadog and Linux servers, and I&rsquo;m
+    still learning and expanding my skill set. I have earned two Microsoft certifications:
+    AZ-900 and MS-900, both of which are fundamental.
+</p>
+<p>
+    Additionally, I have been learning web technology along the way (though I&rsquo;m not a designer).
+</p>
+
+<section class="panel">
+    <h2>Connect With Me</h2>
+    <div class="panel-body">
+        <p>Feel free to reach out via email or connect on social media.</p>
+        <dl class="contacts">
+            @foreach (var link in SocialLink.All)
+            {
+                <div>
+                    <dt>@link.Name</dt>
+                    <dd>
+                        @if (link.Href is null)
+                        {
+                            @link.Text
+                        }
+                        else
+                        {
+                            <a href="@link.Href">@link.Text</a>
+                        }
+                    </dd>
+                </div>
+            }
+        </dl>
+    </div>
+</section>
+
+@section Right {
+    <section class="panel">
+        <h2>Peter</h2>
+        <div class="panel-body">
+            <img class="portrait" src="@SiteImage.Peter" alt="Portrait of Peter" width="156" height="187">
+        </div>
+    </section>
+}

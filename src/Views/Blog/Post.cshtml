@@ -1,0 +1,47 @@
+@model BlogPostPage
+@{
+    var post = Model.Post;
+    ViewData["Title"] = post.Title;
+    ViewData["Description"] = post.Summary;
+}
+<section class="py-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <a href="/press" class="text-husky-purple dark:text-husky-pink hover:underline">
+            &larr; Back to Blog
+        </a>
+
+        <h1 class="text-4xl font-bold mt-4 mb-2 text-gray-900 dark:text-white">
+            @post.Title
+        </h1>
+
+        <div class="post-details flex items-center gap-3 text-sm text-gray-500 dark:text-gray-400 mb-8">
+            <time datetime="@post.Date.ToString("yyyy-MM-dd")">@post.Date.ToString("d MMMM yyyy")</time>
+            <span>&middot;</span>
+            <span>@post.ReadingMinutes min read</span>
+            @if (post.Draft)
+            {
+                <strong>Draft: only visible in Development</strong>
+            }
+            @if (post.Tags.Count > 0)
+            {
+                <span>&middot;</span>
+                <span>@string.Join(", ", post.Tags)</span>
+            }
+        </div>
+
+        <div class="prose dark:prose-invert max-w-none">
+            @Html.Raw(post.HtmlContent)
+        </div>
+
+        <nav class="post-links" aria-label="Other posts">
+            @if (Model.Older is not null)
+            {
+                <a href="/press/@Model.Older.Slug" class="text-husky-purple dark:text-husky-pink hover:underline">&larr; @Model.Older.Title</a>
+            }
+            @if (Model.Newer is not null)
+            {
+                <a href="/press/@Model.Newer.Slug" class="newer text-husky-purple dark:text-husky-pink hover:underline">@Model.Newer.Title &rarr;</a>
+            }
+        </nav>
+    </div>
+</section>

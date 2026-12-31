@@ -1,0 +1,29 @@
+@inject BlogService Blog
+@{
+    var posts = Blog.GetPosts().Take(4).ToList();
+}
+@if (posts.Count > 0)
+{
+    <section class="panel">
+        <h2>Pressroom</h2>
+        <div class="panel-body">
+            <ul class="bullets">
+                @foreach (var post in posts)
+                {
+                    <li><a href="/press/@post.Slug">@post.Title</a></li>
+                }
+            </ul>
+        </div>
+    </section>
+}
+<section class="panel">
+    <h2>Timeline</h2>
+    <div class="panel-body">
+        <ul class="bullets">
+            @foreach (var year in TimelineData.Entries.Where(e => !e.Upcoming).Reverse())
+            {
+                <li><a href="/timeline#@year.Anchor">@year.Year</a></li>
+            }
+        </ul>
+    </div>
+</section>

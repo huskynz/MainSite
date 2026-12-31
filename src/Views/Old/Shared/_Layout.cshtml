@@ -1,0 +1,73 @@
+@{
+    var current = SitePage.All.FirstOrDefault(page => page.Contains(Context.Request.Path));
+}
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"] - HuskyNZ | Peter Gallwas</title>
+    <meta name="description" content="@(ViewData["Description"] ?? "Peter Gallwas, Solutions Architect and technology enthusiast in New Zealand.")">
+    <link rel="icon" type="image/png" href="@SiteImage.Logo">
+    <link rel="manifest" href="~/site.webmanifest">
+    <link rel="stylesheet" href="~/css/old.css" asp-append-version="true">
+    @await RenderSectionAsync("Head", required: false)
+</head>
+<body>
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <header class="masthead">
+        <div class="masthead-inner">
+            <a class="logo" href="/"><img src="@SiteImage.Logo" alt="HuskyNZ home" width="72" height="72"></a>
+
+            <div class="masthead-links">
+                <partial name="_ThemePicker" />
+                <a href="mailto:peter@husky.nz">Email</a>
+                <form action="/go" method="get">
+                    <select name="to" aria-label="Page">
+                        @foreach (var item in SitePage.All)
+                        {
+                            <option value="@item.Address" selected="@(item == current)">@item.Name</option>
+                        }
+                    </select>
+                    <button type="submit" aria-label="Go to the selected page">GO</button>
+                </form>
+            </div>
+
+            <nav class="tabs" aria-label="Main">
+                <ul>
+                    @foreach (var item in SitePage.All)
+                    {
+                        <li><a href="@item.Address" aria-current="@(item == current ? "page" : null)">@item.Name</a></li>
+                    }
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="columns @(IsSectionDefined("Right") ? "columns-3" : "")">
+        <main id="content" tabindex="-1">
+            @RenderBody()
+        </main>
+        <aside class="column-left" aria-label="Posts and years">
+            <partial name="_LeftColumn" />
+            @await RenderSectionAsync("LeftBottom", required: false)
+        </aside>
+        @if (IsSectionDefined("Right"))
+        {
+            <aside class="column-right" aria-label="Peter">
+                @await RenderSectionAsync("Right")
+            </aside>
+        }
+    </div>
+
+    <footer class="footer">
+        <p>
+            <a href="https://legal.husky.nz/toc">Terms</a> |
+            <a href="https://legal.husky.nz/Privacy-Policy">Privacy Policy</a> |
+            &copy; Copyright @DateTime.UtcNow.Year HuskyNZ. |
+            Version @SiteVersion.Current
+        </p>
+    </footer>
+</body>
+</html>

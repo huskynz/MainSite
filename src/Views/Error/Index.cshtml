@@ -1,0 +1,29 @@
+@model ErrorPage
+@{
+    ViewData["Title"] = $"{Model.StatusCode} - {Model.Heading}";
+    const string OtherButton = "inline-flex items-center justify-center px-6 py-3 rounded-lg border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white font-semibold hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors";
+}
+
+<section class="flex-1 flex items-center justify-center py-20">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <p class="text-sm font-semibold text-husky-purple dark:text-husky-pink uppercase tracking-widest">
+            @Model.StatusCode error
+        </p>
+        @if (Model.StatusCode == 404)
+        {
+            <img src="~/img/naughty.gif" alt="An Excel spreadsheet with the caption: Naughty, naughty" width="400" height="304" class="mx-auto mt-4">
+        }
+        <h1 class="mt-4 text-5xl sm:text-6xl font-bold text-gray-900 dark:text-white">@Model.Heading</h1>
+        <p class="mt-4 text-lg text-gray-600 dark:text-gray-300">@Model.Text</p>
+        @if (Model.RequestId is not null)
+        {
+            <p class="mt-4 text-sm text-gray-500 dark:text-gray-400">Reference: <code>@Model.RequestId</code></p>
+        }
+
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <a href="/" class="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-husky-purple dark:bg-husky-pink text-white font-semibold shadow-md hover:opacity-90 transition-opacity">Back to home</a>
+            <a href="/timeline" class="@OtherButton">View timeline</a>
+            <a href="/press" class="@OtherButton">Read the blog</a>
+        </div>
+    </div>
+</section>

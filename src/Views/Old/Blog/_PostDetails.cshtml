@@ -1,0 +1,13 @@
+@model BlogPost
+<p class="details">
+    <time datetime="@Model.Date.ToString("yyyy-MM-dd")">@Model.Date.ToString("d MMMM yyyy")</time>
+    | @Model.ReadingMinutes min read
+    @if (Model.Tags.Count > 0)
+    {
+        <text>| @string.Join(", ", Model.Tags)</text>
+    }
+    @if (Model.Draft)
+    {
+        <strong>| Draft: only visible in Development</strong>
+    }
+</p>

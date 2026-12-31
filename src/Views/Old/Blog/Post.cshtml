@@ -1,0 +1,49 @@
+@model BlogPostPage
+@{
+    var post = Model.Post;
+    ViewData["Title"] = post.Title;
+    ViewData["Description"] = post.Summary;
+
+    // The two highest levels are enough to find your way around.
+    var top = post.Headings.Count == 0 ? 0 : post.Headings.Min(heading => heading.Level);
+    var contents = post.Headings.Where(heading => heading.Level <= top + 1).ToList();
+}
+<article class="post">
+    <h1>@post.Title</h1>
+    <partial name="_PostDetails" model="post" />
+    @if (post.Summary.Length > 0)
+    {
+        <p class="lead">@post.Summary</p>
+    }
+    <div class="prose">
+        @Html.Raw(post.HtmlContent)
+    </div>
+    <nav class="post-links" aria-label="Other posts">
+        @if (Model.Older is not null)
+        {
+            <a href="/press/@Model.Older.Slug"><b>Older</b> @Model.Older.Title</a>
+        }
+        @if (Model.Newer is not null)
+        {
+            <a class="newer" href="/press/@Model.Newer.Slug"><b>Newer</b> @Model.Newer.Title</a>
+        }
+    </nav>
+    <p class="more"><a href="/press">All posts</a></p>
+</article>
+
+@section LeftBottom {
+    @if (contents.Count >= 3)
+    {
+        <nav class="panel contents" aria-labelledby="contents-title">
+            <h2 id="contents-title">On this page</h2>
+            <div class="panel-body">
+                <ul class="bullets">
+                    @foreach (var heading in contents)
+                    {
+                        <li class="@(heading.Level > top ? "sub" : null)"><a href="#@heading.Id">@heading.Text</a></li>
+                    }
+                </ul>
+            </div>
+        </nav>
+    }
+}

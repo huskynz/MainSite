@@ -1,0 +1,19 @@
+@model IReadOnlyList<BlogPost>
+@{
+    ViewData["Title"] = "Pressroom";
+}
+<h1>Pressroom</h1>
+@if (Model.Count == 0)
+{
+    <p>There are no posts yet. Until there are, the <a href="/timeline">timeline</a> has the news.</p>
+}
+@foreach (var post in Model)
+{
+    <article class="panel post-summary">
+        <h2><a href="/press/@post.Slug">@post.Title</a></h2>
+        <div class="panel-body">
+            <p>@post.Summary</p>
+            <partial name="_PostDetails" model="post" />
+        </div>
+    </article>
+}

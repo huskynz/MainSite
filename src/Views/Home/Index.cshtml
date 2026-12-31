@@ -1,0 +1,11 @@
+@model ContactPage
+@{
+    ViewData["Title"] = "Home";
+}
+@section Head {
+    <script src="~/js/contact.js" asp-append-version="true" defer></script>
+}
+<partial name="_Hero" />
+<partial name="_About" />
+<partial name="_Socials" />
+<partial name="~/Views/Contact/_Form.cshtml" model="Model" />
